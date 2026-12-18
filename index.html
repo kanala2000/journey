@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Journey - Fitness, Hydration & Daily Darshan</title>
+  <link rel="manifest" href="manifest.json" />
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 480px; margin: 1.5rem auto; padding: 1rem; background: #f8fafc; color: #0f172a; }
+    h2 { text-align: center; color: #1e293b; }
+    .card { background: #fff; padding: 1.2rem; border-radius: 14px; margin-bottom: 1rem; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; text-align: center; }
+    .val { font-size: 1.4rem; font-weight: bold; color: #1a73e8; margin-top: 0.3rem; }
+    button { padding: 0.65rem 1rem; font-size: 0.95rem; border: none; border-radius: 8px; background: #1a73e8; color: #fff; cursor: pointer; margin-top: 0.5rem; }
+    button.secondary { background: #0f766e; }
+    button.danger { background: #dc2626; }
+    .row { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-top: 0.6rem; flex-wrap: wrap; }
+    input[type="time"], select { padding: 0.45rem; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 1rem; }
+    .darshan-frame { width: 100%; border-radius: 12px; overflow: hidden; margin-top: 0.75rem; background: #fffbeb; border: 1px solid #fde68a; text-align: center; }
+    .darshan-frame img { width: 100%; height: 240px; object-fit: cover; display: block; }
+    .darshan-caption { padding: 0.75rem; }
+  </style>
+</head>
+<body>
+  <h2>Journey</h2>
+
+  <div class="card">
+    <h3>🙏 Daily Darshan</h3>
+    <div class="darshan-frame">
+      <img id="godPhoto" alt="Daily Deity Darshan" />
+      <div class="darshan-caption">
+        <strong id="godName"></strong>
+        <p id="godBlessing" style="margin: 0.35rem 0 0; font-size: 0.9rem; color: #78350f;"></p>
+      </div>
+    </div>
+    <div class="row">
+      <button id="prevGodBtn" class="secondary">Previous</button>
+      <button id="nextGodBtn" class="secondary">Next Darshan</button>
+      <label style="font-size: 0.9rem;"><input type="file" id="customGodInput" accept="image/*" style="display:none;" /><button type="button" id="uploadGodBtn">Upload Photo</button></label>
+    </div>
+  </div>
+
+  <div class="card" style="text-align:center;">
+    <h3>🏃 Google Fit Activity</h3>
+    <button id="loginBtn">Connect Google Fit</button>
+    <button id="notifBtn" class="secondary">Enable Notifications</button>
+    <div class="grid" style="margin-top:1rem;">
+      <div><div>Steps</div><div class="val" id="steps">0</div></div>
+      <div><div>Distance (km)</div><div class="val" id="distance">0.00</div></div>
+      <div><div>Calories</div><div class="val" id="calories">0</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>💧 Water Reminder</h3>
+    <div>Today's Intake: <strong id="waterMl">0</strong> / 2500 ml (<span id="waterGlasses">0</span> glasses)</div>
+    <div class="row">
+      <button id="addWaterBtn">+250 ml (1 Glass)</button>
+      <button id="resetWaterBtn" class="danger">Reset</button>
+    </div>
+    <div class="row">
+      <label><input type="checkbox" id="waterReminderToggle" /> Remind every
+        <select id="waterInterval">
+          <option value="45">45 min</option>
+          <option value="60" selected>60 min</option>
+          <option value="90">90 min</option>
+        </select>
+      </label>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>⏰ Early Morning Alarm</h3>
+    <div class="row">
+      <input type="time" id="alarmTime" value="05:30" />
+      <label><input type="checkbox" id="alarmToggle" /> Alarm On</label>
+    </div>
+    <div class="row">
+      <button id="testAlarmBtn" class="secondary">Test Sound</button>
+      <button id="stopAlarmBtn" class="danger" style="display:none;">Stop Alarm</button>
+      <button id="exportIcsBtn">Export .ics</button>
+    </div>
+    <small id="alarmStatus" style="display:block;margin-top:0.5rem;color:#475569;"></small>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
