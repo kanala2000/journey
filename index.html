@@ -5,55 +5,158 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Journey - Fitness, Hydration & Daily Darshan</title>
   <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#1a73e8" />
   <script src="https://accounts.google.com/gsi/client" async defer></script>
   <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 480px; margin: 1.5rem auto; padding: 1rem; background: #f8fafc; color: #0f172a; }
-    h2 { text-align: center; color: #1e293b; }
-    .card { background: #fff; padding: 1.2rem; border-radius: 14px; margin-bottom: 1rem; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
-    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; text-align: center; }
-    .val { font-size: 1.4rem; font-weight: bold; color: #1a73e8; margin-top: 0.3rem; }
-    button { padding: 0.65rem 1rem; font-size: 0.95rem; border: none; border-radius: 8px; background: #1a73e8; color: #fff; cursor: pointer; margin-top: 0.5rem; }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 1rem;
+      background: #f1f5f9;
+      color: #0f172a;
+    }
+    h2 { text-align: center; color: #1e293b; margin: 0.5rem 0 1rem; }
+    h3 { margin: 0 0 0.75rem; font-size: 1.05rem; color: #1e293b; }
+    .card {
+      background: #fff;
+      padding: 1.15rem;
+      border-radius: 14px;
+      margin-bottom: 1rem;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.5rem;
+      text-align: center;
+    }
+    .stat-box {
+      background: #f8fafc;
+      padding: 0.6rem 0.25rem;
+      border-radius: 10px;
+    }
+    .val { font-size: 1.35rem; font-weight: 700; color: #1a73e8; margin-top: 0.2rem; }
+    button {
+      padding: 0.6rem 0.9rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      background: #1a73e8;
+      color: #fff;
+      cursor: pointer;
+    }
     button.secondary { background: #0f766e; }
+    button.music { background: #b45309; }
     button.danger { background: #dc2626; }
-    .row { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-top: 0.6rem; flex-wrap: wrap; }
-    input[type="time"], select { padding: 0.45rem; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 1rem; }
-    .darshan-frame { width: 100%; border-radius: 12px; overflow: hidden; margin-top: 0.75rem; background: #fffbeb; border: 1px solid #fde68a; text-align: center; }
-    .darshan-frame img { width: 100%; height: 240px; object-fit: cover; display: block; }
+    button.outline { background: #e2e8f0; color: #0f172a; }
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 0.65rem;
+      flex-wrap: wrap;
+    }
+    input[type="time"], input[type="text"], select {
+      padding: 0.5rem;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      font-size: 0.95rem;
+    }
+    input[type="text"] { width: 100%; }
+    .darshan-frame {
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      text-align: center;
+    }
+    .darshan-frame img {
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+      display: block;
+    }
     .darshan-caption { padding: 0.75rem; }
+    .music-box {
+      margin-top: 0.75rem;
+      padding: 0.75rem;
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      border-radius: 10px;
+    }
+    .music-status {
+      font-size: 0.85rem;
+      color: #92400e;
+      margin-bottom: 0.4rem;
+      font-weight: 600;
+    }
+    small { color: #475569; display: block; margin-top: 0.4rem; line-height: 1.35; }
+    #installBtn { width: 100%; margin-bottom: 0.8rem; display: none; background: #1e293b; }
   </style>
 </head>
 <body>
   <h2>Journey</h2>
+  <button id="installBtn">Install Journey App (PWA)</button>
 
+  <!-- Daily Darshan + Devotional Music -->
   <div class="card">
-    <h3>🙏 Daily Darshan</h3>
+    <h3>Daily Darshan & Devotional Music</h3>
     <div class="darshan-frame">
       <img id="godPhoto" alt="Daily Deity Darshan" />
       <div class="darshan-caption">
         <strong id="godName"></strong>
-        <p id="godBlessing" style="margin: 0.35rem 0 0; font-size: 0.9rem; color: #78350f;"></p>
+        <p id="godBlessing" style="margin: 0.3rem 0 0; font-size: 0.88rem; color: #78350f;"></p>
       </div>
     </div>
+
+    <div class="music-box">
+      <div class="music-status" id="musicStatus">Devotional Music: Stopped</div>
+      <div class="row" style="margin-top: 0.3rem;">
+        <button id="playMusicBtn" class="music">Play Music</button>
+        <button id="stopMusicBtn" class="danger" style="display:none;">Stop</button>
+        <button type="button" id="uploadMusicBtn" class="outline">Upload MP3</button>
+        <input type="file" id="customMusicInput" accept="audio/*" style="display:none;" />
+      </div>
+      <audio id="customAudioPlayer" controls style="width:100%; margin-top:0.5rem; display:none;"></audio>
+      <small id="musicHint">Built-in calm devotional chant tone for each deity (works offline). You can also upload your own MP3 song for each day's god.</small>
+    </div>
+
     <div class="row">
       <button id="prevGodBtn" class="secondary">Previous</button>
       <button id="nextGodBtn" class="secondary">Next Darshan</button>
-      <label style="font-size: 0.9rem;"><input type="file" id="customGodInput" accept="image/*" style="display:none;" /><button type="button" id="uploadGodBtn">Upload Photo</button></label>
+      <button type="button" id="uploadGodBtn" class="outline">Upload Photo</button>
+      <input type="file" id="customGodInput" accept="image/*" style="display:none;" />
     </div>
   </div>
 
-  <div class="card" style="text-align:center;">
-    <h3>🏃 Google Fit Activity</h3>
-    <button id="loginBtn">Connect Google Fit</button>
-    <button id="notifBtn" class="secondary">Enable Notifications</button>
-    <div class="grid" style="margin-top:1rem;">
-      <div><div>Steps</div><div class="val" id="steps">0</div></div>
-      <div><div>Distance (km)</div><div class="val" id="distance">0.00</div></div>
-      <div><div>Calories</div><div class="val" id="calories">0</div></div>
-    </div>
-  </div>
-
+  <!-- Google Fit Activity -->
   <div class="card">
-    <h3>💧 Water Reminder</h3>
+    <h3>Google Fit Activity</h3>
+    <div class="row" style="margin-top:0;">
+      <button id="loginBtn">Connect Google Fit</button>
+      <button id="notifBtn" class="secondary">Enable Notifications</button>
+    </div>
+    <div class="grid" style="margin-top:0.9rem;">
+      <div class="stat-box"><div>Steps</div><div class="val" id="steps">0</div></div>
+      <div class="stat-box"><div>Distance (km)</div><div class="val" id="distance">0.00</div></div>
+      <div class="stat-box"><div>Calories</div><div class="val" id="calories">0</div></div>
+    </div>
+    <div style="margin-top:0.85rem;">
+      <label style="font-size:0.85rem; font-weight:600;">Google OAuth Client ID (Setup once):</label>
+      <input type="text" id="clientIdInput" placeholder="Paste your ...apps.googleusercontent.com ID" style="margin-top:0.3rem;" />
+      <button id="saveClientIdBtn" class="outline" style="margin-top:0.4rem;">Save Client ID</button>
+      <small id="fitStatus"></small>
+    </div>
+  </div>
+
+  <!-- Water Reminder -->
+  <div class="card">
+    <h3>Water Reminder</h3>
     <div>Today's Intake: <strong id="waterMl">0</strong> / 2500 ml (<span id="waterGlasses">0</span> glasses)</div>
     <div class="row">
       <button id="addWaterBtn">+250 ml (1 Glass)</button>
@@ -70,9 +173,10 @@
     </div>
   </div>
 
+  <!-- Early Morning Alarm -->
   <div class="card">
-    <h3>⏰ Early Morning Alarm</h3>
-    <div class="row">
+    <h3>Early Morning Alarm</h3>
+    <div class="row" style="margin-top:0;">
       <input type="time" id="alarmTime" value="05:30" />
       <label><input type="checkbox" id="alarmToggle" /> Alarm On</label>
     </div>
@@ -81,7 +185,7 @@
       <button id="stopAlarmBtn" class="danger" style="display:none;">Stop Alarm</button>
       <button id="exportIcsBtn">Export .ics</button>
     </div>
-    <small id="alarmStatus" style="display:block;margin-top:0.5rem;color:#475569;"></small>
+    <small id="alarmStatus"></small>
   </div>
 
   <script src="app.js"></script>

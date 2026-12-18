@@ -3,7 +3,7 @@
   "short_name": "Journey",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#f8fafc",
+  "background_color": "#f1f5f9",
   "theme_color": "#1a73e8",
   "icons": [
     {
